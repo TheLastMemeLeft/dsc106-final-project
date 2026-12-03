@@ -71,21 +71,16 @@ h1, h2, button, input, .controls, .src, .byline, .legend, .gauge, #tip, .chart, 
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 78vh; display: flex; align-items: center; padding: 14vh 40px 8vh calc(var(--rail) + 40px); background: linear-gradient(to bottom, #9fd1f1, var(--ground) 70%); overflow: hidden; }
-.hero-in { position: relative; max-width: 900px; }
-.hero h1 { font-size: clamp(54px, 7.6vw, 96px); line-height: 1; letter-spacing: -.03em; font-weight: 800; margin: 0 0 22px; color: #0a1f30; text-wrap: balance; }
-.lede { font-size: clamp(20px, 2vw, 24px); line-height: 1.45; max-width: 34ch; margin: 0 0 22px; }
+.hero-in { position: relative; width: 100%; }
+.hero h1 { font-size: clamp(44px, 6.8vw, 112px); line-height: 1; letter-spacing: -.03em; font-weight: 800; margin: 0 0 14px; color: #0a1f30; }
+.subtitle { font-family: var(--sans); font-size: clamp(20px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -.015em; font-weight: 600; color: var(--ink-2); max-width: 44ch; margin: 0 0 26px; text-wrap: balance; }
+.lede { font-size: clamp(20px, 2vw, 24px); line-height: 1.45; max-width: 48ch; margin: 0 0 22px; }
 .byline { font-size: 14px; font-weight: 500; color: var(--ink-2); margin: 0; }
 /* first-visit entrance: once, short stagger, never blocks reading */
 .hero-in > * { animation: rise-in .7s var(--ease-out) both; }
-.hero-in > .lede { animation-delay: .08s; }
-.hero-in > .byline { animation-delay: .14s; }
-@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } }
-@keyframes fade-in { from { opacity: 0; } }
-.clouds span { position: absolute; width: 460px; height: 130px; border-radius: 130px; background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0)); animation: drift 110s linear infinite; }
-.clouds span:nth-child(1) { top: 12%; left: -30%; }
-.clouds span:nth-child(2) { top: 46%; left: -60%; width: 620px; animation-duration: 150s; animation-delay: -60s; }
-.clouds span:nth-child(3) { top: 74%; left: -40%; width: 340px; animation-duration: 120s; animation-delay: -30s; }
-@keyframes drift { to { transform: translateX(180vw); } }
+.hero-in > .subtitle { animation-delay: .05s; }
+.hero-in > .lede { animation-delay: .11s; }
+.hero-in > .byline { animation-delay: .17s; }
 
 /* ---------- chapters ---------- */
 main { display: block; }
