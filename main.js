@@ -1,4 +1,4 @@
-// Human Consequence: sticky-graphic scroll story
+// The Ocean Heat Sink: sticky-graphic scroll story
 const SC = ["historical", "ssp126", "ssp585"];
 const NAME = { historical: "Historical", ssp126: "Low emissions", ssp585: "High emissions" };
 const VAR = { historical: "var(--hist)", ssp126: "var(--low)", ssp585: "var(--high)" };
@@ -159,8 +159,8 @@ function armReveal(panelId, get) {
 // paused whenever their chapter is off screen, and not shown at all under reduced motion.
 (() => {
   const rnd = (a, b) => a + Math.random() * (b - a);
-  // keep most particles on the narration side, so the charts on the stage stay quiet
-  const px = () => (narrow.matches || Math.random() < .7 ? rnd(2, narrow.matches ? 98 : 40) : rnd(40, 98)) + "%";
+  // on wide screens keep particles behind the narration, so the charts and the gauge stay quiet
+  const px = () => (narrow.matches ? rnd(2, 98) : rnd(14, 44)) + "%";
   const kinds = {
     cloud: () => { const d = rnd(110, 190); return { "--w": rnd(300, 640) + "px", "--y": rnd(4, 82) + "%", "--d": d + "s", "--delay": -rnd(0, d) + "s", "--o": rnd(.45, .85).toFixed(2), "--rx": rnd(-10, 80) + "vw" }; },
     mote: () => { const d = rnd(16, 30); return { "--x": px(), "--s": rnd(3, 7) + "px", "--d": d + "s", "--delay": -rnd(0, d) + "s", "--sw": rnd(3, 6) + "s", "--o": rnd(.18, .34).toFixed(2) }; },
@@ -242,15 +242,21 @@ let layout = () => {};
     const label = near0 ? "Sea level" : alt > 0 ? "Altitude" : "Depth";
     const val = near0 ? "0 m" : comma(Math.round(Math.abs(alt) / 10) * 10) + " m";
     // zone under the middle of the viewport
+    const chapterOf = { sky: "sky", land: "land", surface: "surface", deep: "deep", abyss: "writeup" };
     let zone = "sky";
     for (const el of zoneEls) { const b = el.getBoundingClientRect(); if (b.top <= innerHeight / 2 && b.bottom > innerHeight / 2) { zone = el.dataset.zone; break; } }
-    if (html.dataset.zone !== zone) html.dataset.zone = zone;
-    const chapterOf = { sky: "sky", land: "land", surface: "surface", deep: "deep", abyss: "deep" };
+    const zoneChanged = html.dataset.zone !== zone;
+    if (zoneChanged) html.dataset.zone = zone;
     gauges.forEach(g => {
       g.querySelector(".g-label").textContent = label;
       g.querySelector(".g-val").textContent = val;
       g.querySelector(".g-dot").style.top = alt01(alt) * trackH + "px";
       g.querySelectorAll(".g-track button").forEach(b => b.setAttribute("aria-current", String(b.dataset.target === chapterOf[zone])));
+      // phone: the stops scroll sideways, so centre the current one
+      if (zoneChanged && narrow.matches) {
+        const t = g.querySelector(".g-track"), tr = t.getBoundingClientRect(), br = t.querySelector('[aria-current="true"]').getBoundingClientRect();
+        t.scrollLeft += br.left + br.width / 2 - (tr.left + tr.width / 2);
+      }
     });
     // While the waterline is between the gauge's top and the bottom of the screen, the gauge above it keeps
     // land colours (whatever the page zone says) and an ocean-coloured copy shows below it.
@@ -465,9 +471,12 @@ function crosshair(svg, { h, m }, x, y, get, fmt) {
 }
 const series = (G, key, exp) => G.years[exp].map((y, i) => ({ y, v: G[key][exp][i] }));
 const joined = (G, key, exp) => { const h = series(G, key, "historical"); return [h[h.length - 1], ...series(G, key, exp)]; };
-const pairHTML = (what, lo, hi, unit, single) => single != null
-  ? `${what}: <b>${single}${unit}</b> <span>(one history before 2015)</span>`
-  : `${what}: <b class="lo">Low ${lo}${unit}</b> · <b class="hi">High ${hi}${unit}</b>`;
+// both futures side by side; `pick` ("lo" | "hi") sets the scenario chosen on the controls in bold
+const pairHTML = (what, lo, hi, unit, single, pick) => {
+  if (single != null) return `${what}: <b>${single}${unit}</b> <span>(one history before 2015)</span>`;
+  const one = (k, name, v) => { const t = pick && pick !== k ? "span" : "b"; return `<${t} class="${k}">${name} ${v}${unit}</${t}>`; };
+  return `${what}: ${one("lo", "Low", lo)} · ${one("hi", "High", hi)}`;
+};
 
 /* ================= load data, section by section ================= */
 function fail(ids, what) {
@@ -481,13 +490,15 @@ const geoP = fetchJSON("data/world_geo.json");
 const globalP = fetchJSON("data/global.json");
 globalP.then(G => { co2Chart(G); scatterChart(G); seaLevelChart(G); })
   .catch(fail(["#co2Chart", "#scatChart", "#slChart"], "the CO₂, temperature and sea level data"));
-Promise.all([geoP, fetchJSON("data/rain_data.json")]).then(([geo, R]) => rainSection(geo.land, R))
-  .catch(fail(["#rainMap"], "the rainfall data"));
+const rainP = Promise.all([geoP, fetchJSON("data/rain_data.json")]).then(([geo, R]) => ({ R, share: rainSection(geo.land, R) }));
+rainP.catch(fail(["#rainMap"], "the rainfall data"));
 Promise.all([geoP, fetchJSON("data/sst_meta.json"), fetch("data/sst.bin").then(r => { if (!r.ok) throw new Error("sst.bin: " + r.status); return r.arrayBuffer(); })])
   .then(([geo, meta, buf]) => sstSection(geo.land, meta, new Int16Array(buf)))
   .catch(fail(["#sstMap", "#histChart"], "the ocean temperature data"));
-Promise.all([globalP, fetchJSON("data/ocean_depth.json")]).then(([G, D]) => depthChart(D, co2PeakYear(G)))
-  .catch(fail(["#depthChart"], "the deep ocean data"));
+const deepP = Promise.all([globalP, fetchJSON("data/ocean_depth.json")]).then(([G, D]) => depthChart(D, co2PeakYear(G)));
+deepP.catch(fail(["#depthChart"], "the deep ocean data"));
+Promise.all([globalP, rainP, deepP]).then(([G, rain, deepAt]) => threadChart(G, rain, deepAt))
+  .catch(fail(["#threadChart"], "the data for this summary"));
 
 /* ================= SKY: rainfall ================= */
 function rainSection(land, R) {
@@ -496,13 +507,13 @@ function rainSection(land, R) {
   const wt = Float32Array.from({ length: N }, (_, c) => Math.cos((-90 + R.step / 2 + Math.floor(c / nx) * R.step) * Math.PI / 180));
   let s = "s585", bin = R.bins.length - 1, map = null;
   const period = () => `${R.bins[bin]}–${R.bins[bin] + 4}`;
-  const valid = (sc, c) => { const ts = R[sc].ts[c]; return ts && ts[bin] != null && R.base[c] >= 0.25 ? ts[bin] : NaN; };
+  const valid = (sc, c, b = bin) => { const ts = R[sc].ts[c]; return ts && ts[b] != null && R.base[c] >= 0.25 ? ts[b] : NaN; };
   const meanOf = sc => { let a = 0, w = 0; for (let c = 0; c < N; c++) { const v = valid(sc, c); if (v === v) { a += v * wt[c]; w += wt[c]; } } return a / w; };
-  const shareOf = sc => { let a = 0, w = 0; for (let c = 0; c < N; c++) { const v = valid(sc, c); if (v === v) { if (Math.abs(v) > 10) a += wt[c]; w += wt[c]; } } return 100 * a / w; };
+  const shareOf = (sc, b = bin) => { let a = 0, w = 0; for (let c = 0; c < N; c++) { const v = valid(sc, c, b); if (v === v) { if (Math.abs(v) > 10) a += wt[c]; w += wt[c]; } } return 100 * a / w; };
   function build() {
     map = SmoothMap(el, {
       grid: { nlat: ny, nlon: nx, lat0: -90 + R.step / 2, lon0: -180 + R.step / 2, step: R.step }, land, color, theme: "light", maxH: mapMaxH(30),
-      onHover: (e, ll, v) => showTip(e, `<b>${latLon(ll)}</b><br>${v === v ? sign(v) + "% rain vs 1995–2014" : "Desert: too dry for a reliable %"}`)
+      onHover: (e, ll, v) => showTip(e, `<b>${latLon(ll)}</b> · ${period()}${R.bins[bin] >= 2015 ? (s === "s126" ? ", low" : ", high") + " emissions" : ""}<br>${v === v ? sign(v) + "% rain vs 1995–2014" : "Desert: too dry for a reliable %"}`)
     });
     legend("#rainLegend", color, "Rainfall change (%) · brown is drier, green is wetter", d => sign(d, 0) + "%", map.width);
     upd();
@@ -516,16 +527,17 @@ function rainSection(land, R) {
     $("#rainProj").hidden = !proj;
     $("#rainYear").setAttribute("aria-valuetext", period() + (proj ? ", projected" : "") + (bin === 22 ? ", low-emissions CO₂ peaks" : ""));
     scenarioLock("#rainScen", !proj);
-    // only the picked scenario; before 2015 both share one history
-    const open = proj ? `<b class="${s === "s126" ? "lo" : "hi"}">` : "<b>";
-    const line = (what, v) => `${what}, ${period()}: ${open}${v}%</b>${proj ? "" : " <span>(one history before 2015)</span>"}`;
-    $("#rainPair").innerHTML = line("Average change across mapped areas", sign(meanOf(s))) + "<br>" + line("Area changed by more than 10%", Math.round(shareOf(s)));
+    const pick = s === "s126" ? "lo" : "hi", avg = `Average change vs 1995–2014, ${period()}`, area = `Area changed by more than 10%, ${period()}`;
+    $("#rainPair").innerHTML = (proj
+      ? pairHTML(avg, sign(meanOf("s126")), sign(meanOf("s585")), "%", null, pick) + "<br>" + pairHTML(area, Math.round(shareOf("s126")), Math.round(shareOf("s585")), "%", null, pick)
+      : pairHTML(avg, 0, 0, "%", sign(meanOf(s))) + "<br>" + pairHTML(area, 0, 0, "%", Math.round(shareOf(s))));
     map.label(`Map of rainfall change for ${period()}${proj ? ", " + (s === "s126" ? "low" : "high") + " emissions" : ""}, compared with 1995–2014. Brown areas get drier, green areas get wetter, grey areas are deserts.`);
   }
   d3.select("#rainYear").on("input", function () { bin = +this.value; upd(); });
   seg("#rainScen", "s", v => { s = v; upd(); });
   mapTools("rainMap", () => map);
   build(); renderers.push(build);
+  return shareOf;
 }
 
 /* ================= LAND: CO2 ================= */
@@ -542,7 +554,7 @@ function co2Chart(G) {
     cur?.stop();
     const F = frame(el, { h: 420 }), { svg, h, m } = F;
     const x = d3.scaleLinear([1950, 2100], [m.l, F.w - m.r]), y = d3.scaleLinear([280, 1150], [h - m.b, m.t]).nice();
-    svg.attr("aria-label", "Line chart of CO₂ in the atmosphere, 1950 to 2100. It rises from 313 ppm in 1950 to 391 ppm in 2014, then reaches 447 ppm by 2100 with low emissions or 1,102 ppm with high emissions.");
+    svg.attr("aria-label", "Line chart of CO₂ in the atmosphere, 1950 to 2100. It rises from 313 ppm in 1950 to 391 ppm in 2014, then reaches 447 ppm by 2100 with low emissions or 1,103 ppm with high emissions.");
     svg.append("rect").attr("x", x(2014)).attr("y", m.t).attr("width", x(2100) - x(2014)).attr("height", h - m.b - m.t).attr("fill", "currentColor").attr("opacity", .05);
     axes(F, x, y, "Year", "CO₂ (ppm)");
     svg.append("text").attr("class", "muted").attr("x", x(2014) + 8).attr("y", m.t + 16).text("Projection →");
@@ -652,7 +664,7 @@ function sstSection(land, meta, Q) {
   function buildMap() {
     map = SmoothMap($("#sstMap"), {
       grid: { nlat, nlon, lat0: meta.lat[0], lon0: meta.lon[0], step: 2 }, land, color: mode === "abs" ? ABS : ANOM, theme: "dark", maxH: mapMaxH(70),
-      onHover: (e, ll, v) => v === v ? showTip(e, `<b>${latLon(ll)}</b> · ${yr}${yr > 2014 ? " (projected)" : ""}<br>${mode === "abs" ? v.toFixed(1) + " °C" : sign(v) + " °C vs 1950–1979"}`) : hideTip()
+      onHover: (e, ll, v) => v === v ? showTip(e, `<b>${latLon(ll)}</b> · ${yr}${yr > 2014 ? (s === "ssp126" ? ", low" : ", high") + " emissions" : ""}<br>${mode === "abs" ? v.toFixed(1) + " °C" : sign(v) + " °C vs 1950–1979"}`) : hideTip()
     });
     drawLegend();
   }
@@ -684,8 +696,8 @@ function sstSection(land, meta, Q) {
     scenarioLock("#sstScen", !proj);
     const lo = s === "ssp126" ? mu : muO, hi = s === "ssp585" ? mu : muO;
     $("#sstPair").innerHTML = proj
-      ? pairHTML(`Ocean average warming since 1950–1979, ${yr}`, sign(lo, 2), sign(hi, 2), " °C")
-      : pairHTML(`Ocean average warming since 1950–1979, ${yr}`, 0, 0, " °C", sign(mu, 2));
+      ? pairHTML(`Ocean average warming since 1950–1979, ${yr}`, sign(lo, 2), sign(hi, 2), " °C", null, s === "ssp126" ? "lo" : "hi")
+      : pairHTML(`Ocean average warming since 1950–1979, ${yr}`, 0, 0, " °C", sign(mu, 2));
     map.label(`Map of ${mode === "abs" ? "sea surface temperature" : "warming since 1950–1979"} in ${yr}, ${scen()}. Ocean average warming since 1950–1979: ${sign(mu, 2)} °C.`);
     // histogram: the chosen future as bars, the other future as an outline, 1980 dashed
     const { F, x, y, bars, otherLine, means } = H;
@@ -840,7 +852,8 @@ function depthChart(D, peakYr) {
     if (view === "time") {
       // what happens after the CO₂ peak, as 10-year averages so one warm or cool year doesn't decide it
       const a = peakYr - 5, b = peakYr + 5, chg = key => avgOf("ssp126", key, 2091, 2100) - avgOf("ssp126", key, a, b);
-      $("#depthPair").innerHTML = `Low emissions, ${peakYr} → 2100 (10-year averages): surface <b class="lo">${sign(chg("surf"), 2)} °C</b> · top ${comma(DEPTH_MAX)} m <b class="lo">${sign(chg("top"), 2)} °C</b>`;
+      $("#depthPair").innerHTML = `Low emissions, ${peakYr} → 2100 (10-year averages): surface <b class="lo">${sign(chg("surf"), 2)} °C</b> · top ${comma(DEPTH_MAX)} m <b class="lo">${sign(chg("top"), 2)} °C</b>` +
+        `<br>This view measures warming against 1995–2014, like the sea level chart, so its values are smaller than in By depth, which starts from 1950–1979.`;
       return;
     }
     $("#depthYear").value = yr; $("#depthYearLbl").textContent = yr;
@@ -848,8 +861,8 @@ function depthChart(D, peakYr) {
     $("#depthYear").setAttribute("aria-valuetext", yr + (yr > 2014 ? ", projected" : ""));
     const S = series();
     $("#depthPair").innerHTML = yr <= 2014
-      ? pairHTML(`Warming at ${comma(MARK)} m, ${yr}`, 0, 0, " °C", sign(at(S[0][1], MARK), 2))
-      : pairHTML(`Warming at ${comma(MARK)} m, ${yr}`, sign(at(S[0][1], MARK), 2), sign(at(S[1][1], MARK), 2), " °C");
+      ? pairHTML(`Warming at ${comma(MARK)} m since 1950–1979, ${yr}`, 0, 0, " °C", sign(at(S[0][1], MARK), 2))
+      : pairHTML(`Warming at ${comma(MARK)} m since 1950–1979, ${yr}`, sign(at(S[0][1], MARK), 2), sign(at(S[1][1], MARK), 2), " °C");
     draw && draw();
   }
   const btn = $("#depthPlay");
@@ -862,6 +875,7 @@ function depthChart(D, peakYr) {
     build(); upd();
   });
   build(); upd(); renderers.push(() => { build(); upd(); });
+  return (e, y) => at(prof(e, y), MARK); // warming at 1,000 m since 1950-1979, for the closing panel
 }
 
 /* ================= DEEP: sea level ================= */
@@ -916,4 +930,54 @@ function seaLevelChart(G) {
   $("#slReplay").addEventListener("click", () => cur.reveal());
   build(); renderers.push(build);
   armReveal("sl", () => cur);
+}
+
+/* ================= DEEP: closing panel, the four measures lined up on the CO₂ peak ================= */
+function threadChart(G, { R, share }, deepAt) {
+  const pk = co2PeakYear(G), lo = "ssp126";
+  const yearly = (e, f) => G.years[e].map((y, i) => ({ y, v: f(e, i, y) }));
+  const avg = (d, y0, y1) => d3.mean(d.filter(p => p.y >= y0 && p.y <= y1), p => p.v);
+  const slMean = (e, i) => d3.mean(Object.values(G.sealevel), m => m[e]?.[i]);
+  // rain is in 5-year periods: plot each at its middle year
+  const bins = R.bins.map((b, k) => ({ y: b + 2, v: share("s126", k), b }));
+  const pkBin = bins.find(d => d.b <= pk && pk < d.b + 5);
+  const cells = [
+    { id: "tRain", unit: "%", d: 0, hist: bins.filter(p => p.b < 2015), low: bins.filter(p => p.b >= 2010),
+      from: pkBin.v, to: bins.at(-1).v, fromL: `${pkBin.b}–${pkBin.b + 4}`, toL: `${bins.at(-1).b}–${bins.at(-1).b + 4}`, what: "share of mapped area with rain changed by more than 10%", tick: v => v + "%" },
+    { id: "tSst", unit: " °C", d: 1, hist: yearly("historical", (e, i) => G.sst[e][i]), low: yearly(lo, (e, i) => G.sst[e][i]),
+      what: "global sea surface temperature", avg10: true, tick: v => v.toFixed(1) },
+    { id: "tDeep", unit: " °C", d: 2, signed: true, hist: yearly("historical", (e, i, y) => deepAt(e, y)), low: yearly(lo, (e, i, y) => deepAt(e, y)),
+      what: "warming at 1,000 m since 1950–1979", tick: v => sign(v, 1) },
+    { id: "tSl", unit: " cm", d: 1, signed: true, hist: yearly("historical", slMean), low: yearly(lo, slMean), what: "sea level from ocean warming", tick: v => sign(v, 0) }
+  ];
+  for (const c of cells) {
+    if (c.id !== "tRain") {
+      if (!c.low.length || c.low[0].y > 2015) c.low.unshift(c.hist.at(-1));
+      c.from = c.avg10 ? avg(c.low, pk - 5, pk + 5) : c.low.find(p => p.y === pk).v;
+      c.to = c.avg10 ? avg(c.low, 2091, 2100) : c.low.at(-1).v;
+      c.fromL = c.avg10 ? `around ${pk}` : String(pk); c.toL = c.avg10 ? "2091–2100" : "2100";
+    }
+    c.fmt = v => (c.signed ? sign(v, c.d) : (+v).toFixed(c.d)) + c.unit;
+    $("#" + c.id + "V").textContent = `${c.fmt(c.from)} → ${c.fmt(c.to)}`;
+  }
+  const build = () => cells.forEach((c, n) => {
+    const el = $("#" + c.id); el.innerHTML = "";
+    const w = Math.max(140, widthOf(el)), h = narrow.matches ? 120 : Math.round(Math.max(100, Math.min(170, (innerHeight - 440) / 2)));
+    const m = { l: 38, r: 8, t: 8, b: 22 };
+    const x = d3.scaleLinear([1950, 2100], [m.l, w - m.r]);
+    const y = d3.scaleLinear(d3.extent([...c.hist, ...c.low], p => p.v), [h - m.b, m.t]).nice(3);
+    const svg = d3.select(el).append("svg").attr("width", w).attr("height", h).attr("role", "img")
+      .attr("aria-label", `Small line chart, 1950 to 2100, low emissions: ${c.what}. ${c.fromL}: ${c.fmt(c.from)}. ${c.toL}: ${c.fmt(c.to)}.`);
+    svg.append("g").attr("class", "grid").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(3).tickSize(-(w - m.l - m.r)).tickFormat(""));
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues([1950, 2000, 2050, 2100]).tickFormat(d3.format("d")));
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(3).tickFormat(c.tick));
+    const ln = d3.line().x(p => x(p.y)).y(p => y(p.v)).curve(d3.curveMonotoneX);
+    svg.append("path").datum(c.hist).attr("fill", "none").style("stroke", VAR.historical).attr("stroke-width", 1.5).attr("d", ln);
+    // the stretch after the peak is the point of this panel, so it carries the weight
+    svg.append("path").datum(c.low.filter(p => p.y <= pk + 2)).attr("fill", "none").style("stroke", VAR[lo]).attr("stroke-width", 1.5).attr("opacity", .7).attr("d", ln);
+    svg.append("path").datum(c.low.filter(p => p.y >= pk - 3)).attr("fill", "none").style("stroke", VAR[lo]).attr("stroke-width", 3).attr("d", ln);
+    svg.append("line").attr("x1", x(pk)).attr("x2", x(pk)).attr("y1", m.t).attr("y2", h - m.b).style("stroke", VAR[lo]).attr("stroke-dasharray", "3 4").attr("opacity", .6);
+    if (n === 0) svg.append("text").attr("class", "sub halo").attr("x", x(pk) - 5).attr("y", h - m.b - 6).attr("text-anchor", "end").style("fill", VAR[lo]).text(w < 220 ? pk : `CO₂ peaks ${pk}`);
+  });
+  build(); renderers.push(build);
 }

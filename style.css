@@ -1,4 +1,4 @@
-/* Human Consequence: sticky-graphic scroll story */
+/* The Ocean Heat Sink: sticky-graphic scroll story */
 
 /* ---------- zone tokens ---------- */
 :root, [data-zone="sky"] {
@@ -97,7 +97,7 @@ main { display: block; }
 #sky .step { align-items: flex-start; padding-top: 2vh; } /* the first card peeks into the opening viewport */
 .card { background: var(--card); color: var(--card-ink); padding: 28px 30px 24px; border-radius: 6px; box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .32), 0 2px 6px rgba(0, 0, 0, .08); max-width: 400px; }
 .card h2 { font-size: 28px; line-height: 1.18; letter-spacing: -.01em; font-weight: 700; margin: 0 0 12px; text-wrap: balance; }
-.card p { margin: 0 0 12px; font-size: 17px; }
+.card p { margin: 0 0 12px; font-size: 17px; text-wrap: pretty; }
 .card p.src { font-size: 13px; line-height: 1.45; color: var(--card-ink-2); margin: 16px 0 0; }
 
 .stage { position: sticky; z-index: 1; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 40px 0; min-width: 0; }
@@ -149,7 +149,7 @@ main { display: block; }
 /* these toggle while a slider is being dragged: keep their space reserved so the slider never moves under the pointer */
 .proj[hidden] { display: inline-flex; visibility: hidden; }
 .note[hidden] { display: inline; visibility: hidden; }
-.pair { flex-basis: 100%; margin: 0 0 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pair { flex-basis: 100%; margin: 0 0 14px; text-wrap: pretty; font-size: 14px; line-height: 1.4; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .controls .pair { margin: 0; }
 .pair b { color: var(--ink); font-weight: 700; }
 .pair .lo { color: var(--low); } .pair .hi { color: var(--high); }
@@ -164,6 +164,17 @@ main { display: block; }
 .legend svg { display: block; overflow: visible; }
 .legend text { fill: currentColor; font-size: 12px; }
 .chart { min-height: 120px; }
+/* closing panel: four small charts grouped by what happens after the 2061 CO₂ peak */
+.thread { display: grid; gap: 24px; font-family: var(--sans); }
+.t-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 24px; }
+.t-group h3 { grid-column: 1 / -1; margin: 0 0 4px; font: 700 16px/1.3 var(--sans); }
+.t-head { margin: 0 0 6px; font-size: 13px; line-height: 1.35; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.t-head b { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 420px) { .t-head b { font-size: 15px; } }
+.t-head .lo { color: var(--low); }
+.t-cell { display: flex; flex-direction: column; justify-content: flex-end; } /* charts line up when one title wraps */
+.t-cell .chart { min-height: 0; }
+.t-src { margin: 16px 0 0; font: 13px/1.45 var(--sans); color: var(--ink-2); max-width: 70ch; }
 .chart svg { display: block; overflow: visible; font-family: var(--sans); color: var(--ink); }
 .chart text { fill: currentColor; font-size: 12.5px; }
 .chart .axis path, .chart .axis line { stroke: currentColor; opacity: .4; }
@@ -207,9 +218,11 @@ main { display: block; }
 
 /* ---------- write-up ---------- */
 .writeup { position: relative; background: linear-gradient(to bottom, var(--ground-prev), var(--ground) 240px); color: var(--ink); min-height: 100vh; padding: 22vh 40px 26vh calc(var(--rail) + 40px); overflow: hidden; }
-.writeup-in { position: relative; z-index: 1; max-width: 100ch; font-size: 21px; } /* ch follows this size, so larger text also means a wider column */
-.writeup h2 { font-size: 40px; line-height: 1.15; font-weight: 700; margin: 0 0 24px; }
-.stub { margin: 0; font-size: 21px; line-height: 1.65; color: var(--ink-2); }
+.writeup-in { position: relative; z-index: 1; max-width: 66ch; font-size: 21px; } /* ch follows this size: about 70 characters a line */
+.writeup h2 { font-size: 40px; line-height: 1.15; font-weight: 700; margin: 0 0 28px; text-wrap: balance; }
+.writeup h3 { font: 700 24px/1.25 var(--sans); margin: 1.8em 0 .5em; text-wrap: balance; }
+.writeup-in p, .writeup-in li { margin: 0 0 1em; line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
+.writeup-in > :last-child { margin-bottom: 0; }
 .seabed { position: absolute; left: 0; bottom: 0; width: 100%; height: 120px; fill: #0b2136; }
 
 /* ---------- tooltip ---------- */
@@ -241,8 +254,8 @@ main { display: block; }
   .track { flex: 1 1 160px; width: auto; }
   .writeup { padding: 96px 16px 160px; }
   .writeup-in { font-size: 19px; }
-  .stub { font-size: 19px; }
   .writeup h2 { font-size: 32px; }
+  .writeup h3 { font-size: 21px; }
   #land { padding-bottom: 14vh; }
   #surface { margin-top: -10vh; padding-top: 10vh; }
 }

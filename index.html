@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Human Consequence</title>
+<title>The Ocean Heat Sink</title>
 <meta name="description" content="A scroll story through CMIP6 climate models: from the clouds, across the land and into the deep ocean, under low and high emissions.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,21 +16,22 @@
 <a class="skip" href="#sky">Skip to the story</a>
 
 <nav id="gauge" class="gauge" aria-label="Descent">
-  <p class="g-read" aria-hidden="true"><span class="g-label">Altitude</span> <b class="g-val">3,000 m</b></p>
+  <p class="g-read" aria-hidden="true"><span class="g-label">Altitude</span> <b class="g-val">3,000&nbsp;m</b></p>
   <div class="g-track">
     <span class="g-line" aria-hidden="true"></span>
     <span class="g-dot" aria-hidden="true"></span>
     <button type="button" data-target="sky" data-alt="2000">Sky</button>
     <button type="button" data-target="land" data-alt="400">Land</button>
     <button type="button" data-target="surface" data-alt="0">Ocean surface</button>
-    <button type="button" data-target="deep" data-alt="-1500">Deep ocean</button>
+    <button type="button" data-target="deep" data-alt="-1000">Deep ocean</button>
+    <button type="button" data-target="writeup" data-alt="-4000">Write-up</button>
   </div>
 </nav>
 
 <header class="hero" data-zone="sky" data-alt="3000">
   <div class="clouds" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="hero-in">
-    <h1>Human Consequence</h1>
+    <h1>The Ocean Heat Sink</h1>
     <p class="lede">The first thing people notice is the rain shifting. The emissions we choose now decide how far it shifts, and shape the whole climate, from the clouds to the deep ocean. Scroll down to trace it to its cause and to what keeps going long after CO₂ stops rising, following two futures: one with low emissions and one with high emissions.</p>
     <p class="byline">Amy Trinh, Minh Pham, Aryan Agarwal · DSC 106 Final Project</p>
   </div>
@@ -44,7 +45,7 @@
         <div class="card">
           <h2>Where the rain is heading</h2>
           <p>Rain is the change people notice first. Some regions get wetter and others get drier. With low emissions it barely changes after about 2060: the average shift goes from +3.4% to +3.8% between 2060–2064 and 2095–2099. With high emissions it keeps growing. "Area changed by more than 10%" goes from 35% to 59% over the same periods. What drives it starts on land.</p>
-          <p>The map shows the change in rainfall compared to 1995-2014, averaged over 8 models. Move the slider through time and switch between low and high emissions. Click the map, then scroll to zoom.</p>
+          <p>The map shows the change in rainfall compared to 1995–2014, averaged over 8 models. Move the slider through time and switch between low and high emissions. Use the zoom buttons, or click the map and scroll.</p>
           <p class="src">Data: CMIP6 precipitation, 8 models, 5-year averages, 4° grid. Grey areas are deserts (under 0.25 mm of rain a day), where a % change isn't meaningful.</p>
         </div>
       </article>
@@ -72,7 +73,7 @@
       <article class="step" data-panel="co2" data-alt="400" style="--o:1">
         <div class="card">
           <h2>What we put into the air</h2>
-          <p>The rain shift starts here, with what we put into the air. Human emissions pushed CO₂ in the air from 313 ppm in 1950 to 391 ppm in 2014. After 2014 the path depends on what we choose. With low emissions, CO₂ peaks around 2061 and then starts to fall. With high emissions, it reaches 1,102 ppm by 2100.</p>
+          <p>The rain shift starts here, with what we put into the air. Human emissions pushed CO₂ in the air from 313&nbsp;ppm in 1950 to 391&nbsp;ppm in 2014. After 2014 the path depends on what we choose. With low emissions, CO₂ peaks around 2061 and then starts to fall. With high emissions, it reaches 1,103&nbsp;ppm by 2100.</p>
           <p class="src">Data: GFDL-ESM4 co2mass, converted to ppm. Scenarios: SSP1-2.6 (low), SSP5-8.5 (high).</p>
         </div>
       </article>
@@ -105,15 +106,15 @@
     <div class="steps">
       <article class="step" data-panel="sst" data-alt="0" style="--o:1">
         <div class="card">
-          <h2>Sea surface temperature, 1950-2100</h2>
-          <p>The warming isn't spread evenly, and almost no part of the ocean escapes it. With low emissions the surface levels off after the 2061 CO₂ peak, as rain does (10-year averages: 18.8 °C around 2061, 18.7 °C in 2091–2100). With high emissions it keeps climbing, to 20.7 °C in 2100. Press play to watch it spread. Switch to "Change" to see how much each area has warmed since 1950-1979.</p>
+          <h2>Sea surface temperature, 1950–2100</h2>
+          <p>The warming isn't spread evenly, and almost no part of the ocean escapes it. With low emissions the surface levels off after the 2061 CO₂ peak, as rain does (10-year averages: 18.8 °C around 2061, 18.7 °C in 2091–2100). With high emissions it keeps climbing, to 20.7 °C in 2100. Press play to watch it spread. Switch to "Change" to see how much each area has warmed since 1950–1979.</p>
           <p class="src">Data: GFDL-ESM4 tos (sea surface temperature), yearly mean, 2° grid. Years after 2014 are projections.</p>
         </div>
       </article>
       <article class="step" data-panel="hist" data-alt="-150" style="--o:4">
         <div class="card">
           <h2>How much of the ocean has warmed</h2>
-          <p>By 2100 the average patch of ocean has warmed by 0.9 °C with low emissions and by 2.8 °C with high emissions, compared with 1950-1979. The whole distribution moves, not just a few hot spots.</p>
+          <p>By 2100 the average patch of ocean has warmed by 0.9 °C with low emissions and by 2.8 °C with high emissions, compared with 1950–1979. The whole distribution moves, not just a few hot spots.</p>
           <p>The bars show the share of ocean area by how much it has warmed. They follow the year and scenario picked on the map. The dashed line is 1980.</p>
         </div>
       </article>
@@ -146,25 +147,25 @@
       <article class="step" data-panel="depth" data-alt="-800" style="--o:1">
         <div class="card">
           <h2>Where the heat goes</h2>
-          <p id="depthCopy">The surface is only the start. The ocean keeps soaking up heat and carrying it down. With low emissions, the surface stops warming after CO₂ peaks around 2061. Yet the water at 1,000 m keeps warming: from +0.2 °C in 2061 to +0.45 °C in 2100. Rain and the surface settled after 2061, but the water at depth didn't. That sinking heat is what keeps sea level rising.</p>
-          <p>Each line shows how much the ocean has warmed at each depth since 1950-1979. Press play or drag the slider to watch the heat sink.</p>
-          <p>Switch to "Over time" to line this up with the other charts. After 2061 the surface line goes flat, but the heat stored in the top 2,000 m keeps climbing, the same shape as sea level in the next chart.</p>
+          <p id="depthCopy">The surface is only the start. The ocean keeps soaking up heat and carrying it down. With low emissions, the surface stops warming after CO₂ peaks around 2061. Yet the water at 1,000&nbsp;m keeps warming: from +0.2 °C in 2061 to +0.45 °C in 2100. Rain and the surface settled after 2061, but the water at depth didn't. That sinking heat is what keeps sea level rising.</p>
+          <p>Each line shows how much the ocean has warmed at each depth since 1950–1979. Press play or drag the slider to watch the heat sink.</p>
+          <p>Switch to "Over time" to line this up with the other charts. After 2061 the surface line goes flat, but the heat stored in the top 2,000&nbsp;m keeps climbing, the same shape as sea level in the next chart.</p>
           <p class="src">Data: GFDL-ESM4 thetao (sea water potential temperature, the same model as the sea surface map), global area-weighted mean at each depth, yearly mean.</p>
         </div>
       </article>
       <article class="step" data-panel="sl" data-alt="-1500" style="--o:3">
         <div class="card">
           <h2>Sea level rise from warming water</h2>
-          <p>Water expands as it warms, so sea level rises even without any melting ice. But the ocean is slow. With low emissions, CO₂ peaks around 2061 and rain and the sea surface level off, yet sea level keeps climbing. It goes from +10.6 cm in 2061 to +16.4 cm in 2100. Heat that's already in the ocean keeps sinking deeper and expanding the water.</p>
-          <p>Sea level follows the heat stored in the top 2,000 m from the previous chart almost exactly (correlation 0.999, every year, both futures). It doesn't follow CO₂ or the surface: after 2061 with low emissions, CO₂ falls and the surface stays flat, while stored heat and sea level keep rising together.</p>
+          <p>Water expands as it warms, so sea level rises even without any melting ice. But the ocean is slow. With low emissions, CO₂ peaks around 2061 and rain and the sea surface level off, yet sea level keeps climbing. It goes from +10.6&nbsp;cm in 2061 to +16.4&nbsp;cm in 2100. Heat that's already in the ocean keeps sinking deeper and expanding the water.</p>
+          <p>Sea level follows the heat stored in the top 2,000&nbsp;m from the previous chart almost exactly (correlation 0.999, every year, both futures). It doesn't follow CO₂ or the surface: after 2061 with low emissions, CO₂ falls and the surface stays flat, while stored heat and sea level keep rising together.</p>
           <p>The shaded band is the range across models.</p>
-          <p class="src">Data: CMIP6 zostoga (global thermosteric sea level: expansion from heat only, not added water from rain or ice), averaged over 4 models (ACCESS-CM2, IPSL-CM6A-LR, MIROC6, MPI-ESM1-2-LR), relative to 1995-2014. These are different models from the GFDL-ESM4 run used for CO₂ and temperature.</p>
+          <p class="src">Data: CMIP6 zostoga (global thermosteric sea level: expansion from heat only, not added water from rain or ice), averaged over 4 models (ACCESS-CM2, IPSL-CM6A-LR, MIROC6, MPI-ESM1-2-LR), relative to 1995–2014. These are different models from the GFDL-ESM4 run used for CO₂ and temperature.</p>
         </div>
       </article>
-      <article class="step" data-panel="sl" data-alt="-2500" style="--o:5">
+      <article class="step" data-panel="thread" data-alt="-2500" style="--o:5">
         <div class="card">
           <h2>So the timing matters</h2>
-          <p>Every chart on this page splits at the same point. Some effects settle soon after CO₂ stops rising: rain and the sea surface. Others keep going: deep heat and sea level. By 2100 the two futures are 655 ppm of CO₂, 1.9 °C of sea surface temperature and 16.3 cm of sea level apart. By 2095–2099, 59% of the map's area has a rain change over 10% with high emissions, against 18% with low. And because the deep ocean keeps heating after emissions fall, every decade we wait adds sea level rise we can't take back. Cutting emissions sooner gives the smaller number. Waiting gives the bigger one.</p>
+          <p>Every chart on this page splits at the same point. Some effects settle soon after CO₂ stops rising: rain and the sea surface. Others keep going: deep heat and sea level. By 2100 the two futures are 656&nbsp;ppm of CO₂, 1.9 °C of sea surface temperature and 16.3&nbsp;cm of sea level apart. By 2095–2099, 59% of the map's area has a rain change over 10% with high emissions, against 18% with low. And because the deep ocean keeps heating after emissions fall, every decade we wait adds sea level rise we can't take back. Cutting emissions sooner gives the smaller number. Waiting gives the bigger one.</p>
         </div>
       </article>
     </div>
@@ -180,6 +181,22 @@
         <figure class="panel" data-panel="sl" style="--o:4">
           <div class="controls"><span class="seg" id="slView" role="group" aria-label="Show models as"><button type="button" data-v="range" class="on">Model range</button><button type="button" data-v="models">Individual models</button></span><button type="button" class="replay" id="slReplay">Replay</button></div>
           <div id="slChart" class="chart"><p class="status">Loading sea level data…</p></div>
+        </figure>
+        <figure class="panel" data-panel="thread" style="--o:6">
+          <p class="pair">Low emissions. CO₂ peaks in 2061 (dashed line). After that, two of these level off and two keep climbing.</p>
+          <div id="threadChart" class="thread">
+            <section class="t-group" aria-labelledby="tSettle">
+              <h3 id="tSettle">Settle soon after CO₂ stops rising</h3>
+              <div class="t-cell"><p class="t-head">Rain: area changed by more than 10%<b class="lo" id="tRainV"></b></p><div class="chart" id="tRain"></div></div>
+              <div class="t-cell"><p class="t-head">Sea surface temperature<b class="lo" id="tSstV"></b></p><div class="chart" id="tSst"></div></div>
+            </section>
+            <section class="t-group" aria-labelledby="tKeep">
+              <h3 id="tKeep">Keep going</h3>
+              <div class="t-cell"><p class="t-head">Warming at 1,000&nbsp;m since 1950–1979<b class="lo" id="tDeepV"></b></p><div class="chart" id="tDeep"></div></div>
+              <div class="t-cell"><p class="t-head">Sea level from ocean warming<b class="lo" id="tSlV"></b></p><div class="chart" id="tSl"></div></div>
+            </section>
+          </div>
+          <p class="t-src">Low emissions (SSP1-2.6); grey is the shared history before 2015. Rain uses 5-year periods and sea surface 10-year averages; the others are single years. Sea level is a 4-model average vs 1995–2014.</p>
         </figure>
       </div>
     </div>
