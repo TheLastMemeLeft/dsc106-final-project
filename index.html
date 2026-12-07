@@ -24,7 +24,7 @@
     <button type="button" data-target="land" data-alt="400">Land</button>
     <button type="button" data-target="surface" data-alt="0">Ocean surface</button>
     <button type="button" data-target="deep" data-alt="-1000">Deep ocean</button>
-    <button type="button" data-target="writeup" data-alt="-4000">Write-up</button>
+    <button type="button" data-target="writeup" data-alt="-4000">Takeaways</button>
   </div>
 </nav>
 
@@ -33,7 +33,7 @@
   <div class="hero-in">
     <h1>The Ocean Heat Sink</h1>
     <p class="subtitle">From atmospheric carbon to 2,000 meters down: modeling two climate pathways</p>
-    <p class="lede">The first thing people notice is the rain shifting. The emissions we choose now decide how far it shifts, and shape the whole climate, from the clouds to the deep ocean. Scroll down to trace it to its cause and to what keeps going long after CO₂ stops rising, following two futures: one with low emissions and one with high emissions.</p>
+    <p class="lede">The first thing people notice is the rain shifting and the temperatures changing. The emissions we choose now decide how far it shifts, and shape the whole climate, from the clouds to the deep ocean. Scroll down to trace it to its cause and to what keeps going long after CO₂ stops rising, following two futures: one with low emissions and one with high emissions.</p>
     <p class="byline">Amy Trinh, Minh Pham, Aryan Agarwal · DSC 106 Final Project</p>
   </div>
 </header>
@@ -205,14 +205,23 @@
 
   <section class="writeup" id="writeup" data-zone="abyss" data-alt="-4000" aria-labelledby="writeupTitle">
     <div class="writeup-in">
-      <h2 id="writeupTitle">Write-up</h2>
-      <p class="stub"> So far, we have decided on what topic we want to focus on for our final project and completed a working prototype of what the webpage will look like. We aim to tell a story about human consequences on Earth's environment, ranging from the air to the ocean.
-        Our project will include multiple different visualizations that use data regarding precipitation, CO2 emissions, sea surface temperatures, and sea levels to show the impacts of climate change. 
-      These visualizations include interactive heatmaps, line charts, scatterplots, and histograms that can be filtered and changed using sliders and tooltips.
-      We plan to continue to improve their design until the final deadline. </p>
-    <p class="stub"> The most challenging part of the project is trying to convey the message in a compelling and cohesive way. We want to be able to clearly show
-      the readers a story about the data while also making the entire process interesting and exciting. To do this, we attempted to make our webpage change environments from the sky to ocean
-    as the viewers scroll down, emphasized by the background colors and other minor details like a depth meter on the left of the screen. We hope that this will allow readers to understand the impacts of the data and make connections between the graphs while still making it a pleasant viewing experience. </p>    </div>
+      <h2 id="writeupTitle">Final Takeaways</h2>
+
+      <div class="takeaway-lead">
+        <p class="takeaway-kicker">The one thing to learn</p>
+        <h3>The ocean keeps warming even after we stop</h3>
+        <p>If you take away one thing from this project, it is that <strong>cutting emissions does not immediately stop sea level rise</strong>. Even in a low-emissions future where CO₂ peaks around 2061, the changes we notice first—like shifting rainfall and warming ocean surfaces—begin to level off. Beneath the surface, however, heat already absorbed by the ocean keeps sinking. Between 2061 and 2100, water 1,000&nbsp;meters down keeps warming (from +0.2&nbsp;°C to +0.45&nbsp;°C), and because warmer water expands, sea levels keep climbing (from +10.6&nbsp;cm to +16.4&nbsp;cm) even as CO₂ falls. That is why <strong>timing matters</strong>: every decade we wait locks in extra sea level rise that we cannot undo.</p>
+      </div>
+
+      <h3>Why this visualization effectively demonstrates it</h3>
+      <p>Most climate charts show CO₂, temperature, and sea level separately, making them feel like disconnected statistics. Our project makes the connection clear by letting you follow the heat yourself:</p>
+
+      <ul class="takeaway-list">
+        <li><strong>A journey from sky to seafloor:</strong> Scrolling from the clouds down to 2,000&nbsp;meters underwater—guided by the depth meter on the left—turns a complex climate process into a simple visual story, showing where heat starts (emissions on land) and where it ends up (the deep ocean).</li>
+        <li><strong>One consistent timeline:</strong> Every chart splits in 2014 into the same two futures (low vs. high emissions) and marks the 2061 CO₂ peak. Because every graph uses the same setup, you can easily see rain and surface temperatures flatten out after 2061, while deep-ocean heat and sea level keep rising.</li>
+        <li><strong>Hands-on exploration:</strong> Instead of just telling you the difference between the two futures, the interactive controls let you see it for yourself—dragging the time sliders on the maps, watching warming spread across the ocean, and switching the deep-ocean chart to <em>“Over time”</em> to see that sea level follows deep-ocean heat almost exactly.</li>
+      </ul>
+    </div>
     <svg class="seabed" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 160 52 300 88 480 74 S 820 40 1000 62 S 1300 84 1440 66 V 120 H 0 Z"/></svg>
   </section>
 </main>
