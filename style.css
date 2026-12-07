@@ -60,7 +60,7 @@ h1, h2, button, input, .controls, .src, .byline, .legend, .gauge, #tip, .chart, 
 .gauge[hidden] { display: none; }
 .g-read { margin: 0 0 16px; font-size: 15px; line-height: 1.35; color: var(--ink-2); }
 .g-read b { display: block; color: var(--ink); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.g-track { position: relative; height: 300px; }
+.g-track { position: relative; height: 380px; }
 .g-line { position: absolute; left: 4px; top: 0; bottom: 0; width: 1px; background: currentColor; opacity: .45; }
 .g-dot { position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: currentColor; }
 .g-track button { position: absolute; left: 0; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; padding: 4px 0; min-height: 28px; border: 0; background: none; color: var(--ink-2); font-size: 15px; font-weight: 500; cursor: pointer; text-align: left; white-space: nowrap; }
@@ -211,6 +211,14 @@ main { display: block; }
 .sea-wave .front { fill: var(--sea); }
 .sea-wave .back { fill: var(--sea); opacity: .45; }
 
+/* ---------- video section ---------- */
+.video-sec { position: relative; z-index: 2; background: var(--ground); color: var(--ink); padding: 12vh 40px 14vh calc(var(--rail) + 40px); }
+.video-in { width: 100%; max-width: 960px; }
+.video-sec h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; margin: 0 0 12px; }
+.video-lede { margin: 0 0 24px; font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .55); background: #020f1f; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
 /* ---------- write-up / final takeaways ---------- */
 .writeup { position: relative; background: linear-gradient(to bottom, var(--ground-prev), var(--ground) 240px); color: var(--ink); min-height: 100vh; padding: 20vh 40px 26vh calc(var(--rail) + 40px); overflow: hidden; }
 .writeup-in { position: relative; z-index: 1; width: 100%; max-width: none; font-size: 20px; }
@@ -266,6 +274,7 @@ main { display: block; }
   .writeup h3 { font-size: 21px; }
   #land { padding-bottom: 14vh; }
   #surface { margin-top: -10vh; padding-top: 10vh; }
+  .video-sec { padding: 64px 16px; }
   .takeaway-lead { padding: 20px; }
   .takeaway-list { grid-template-columns: 1fr; gap: 16px; }
 }
